@@ -73,8 +73,8 @@ export default function ContactSection() {
           </ul>
         </div>
 
-        {/* Right: the form, in a solid panel so the grid backdrop doesn't run through the fields. */}
-        <div data-reveal-item className="rounded-2xl border border-foreground/15 bg-background p-5 sm:p-8 lg:self-start">
+        {/* Right: the form, in a solid panel so the grid backdrop doesn't run through the fields. overflow-hidden clips the "sent" envelope as it flies out. */}
+        <div data-reveal-item className="overflow-hidden rounded-2xl border border-foreground/15 bg-background p-5 sm:p-8 lg:self-start">
           <ContactForm />
         </div>
       </div>
