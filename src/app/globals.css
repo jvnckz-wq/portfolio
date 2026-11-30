@@ -186,19 +186,11 @@ body {
   }
 }
 
-/* "Ask about me" chat (ChatWidget.tsx): the panel pops in; three dots blink while waiting for an answer. */
+/* "Ask about me" chat (ChatWidget.tsx): three dots blink while waiting for an answer.
+   The morph and message animations run in the component (Web Animations API). */
 @media (prefers-reduced-motion: no-preference) {
-  .chat-pop {
-    animation: chat-pop 0.18s ease-out;
-  }
   .chat-dot {
     animation: chat-dot 1s infinite;
-  }
-}
-@keyframes chat-pop {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
   }
 }
 @keyframes chat-dot {
