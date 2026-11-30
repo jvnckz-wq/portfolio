@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutSection from "@/components/AboutSection";
 import AmbientBackdrop from "@/components/AmbientBackdrop";
+import ChatWidget from "@/components/ChatWidget";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -45,6 +46,7 @@ export default function Home() {
         </AmbientBackdrop>
       </main>
       <Footer />
+      <ChatWidget />
     </Sparks>
   );
 }
