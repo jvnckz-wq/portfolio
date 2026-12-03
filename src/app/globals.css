@@ -163,6 +163,11 @@ body {
   translate: 0 1.5rem;
 }
 
+/* Zoomed screenshot (ZoomImage.tsx): the grow/shrink motion is done in the component. */
+.zoom-dialog::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);

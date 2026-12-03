@@ -7,7 +7,7 @@ export default async function Footer() {
     <footer className="border-t border-foreground/10">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-sm text-foreground/70">
         <p>
-          &copy; {site.shortName}{new Date().getFullYear()}
+          &copy; {site.shortName}{new Date().getFullYear()}. All rights reserved.
         </p>
         <a
           href="#top"

@@ -2,14 +2,16 @@ import type { Experience } from "@/types";
 
 export const experience: Experience[] = [
   {
-    role: "Frontend Developer",
+    role: "Lead Developer",
     company: "Prime Depot Capstone Project, STI College Batangas",
-    period: "July 2026 – Present",
+    period: "June 2026 – Present",
+    // Same bullets as the resume (portfolio/Resources/Resume source.html); keep them in sync.
     highlights: [
-      "Built role-based interfaces for two user types: a full-access admin dashboard for the Operations Head and a mobile-first delivery logging view for the Checker, plus a responsive sign-in page with a two-factor login flow for the admin account.",
-      "Developed the frontend modules in Next.js, React, and Tailwind CSS: attendance monitoring, payroll processing, delivery logging, loans and cash advances, reporting, and payroll archiving.",
-      "Used shared UI components (modals, toasts, skeleton loaders, loading-state buttons) to keep the modules consistent, and checked keyboard focus states and reduced-motion support on interactive parts.",
-      "Tested each screen with the team and fixed frontend issues found during testing, such as cutting repeated data requests on the Reports page while changing date filters.",
+      "Developed a payroll and attendance web application using Next.js, React, Tailwind CSS, Prisma ORM, and PostgreSQL, computing SSS, PhilHealth, Pag-IBIG, and withholding tax deductions, piece-rate delivery pay, loans, and 13th-month pay.",
+      "Integrated a biometric fingerprint device through a Node.js sync agent (node-zklib) that sends live attendance logs to the system's API.",
+      "Implemented two-factor authentication (TOTP with backup codes), server-side role-based access control, rate limiting, and audit logging.",
+      "Designed role-based interfaces: an admin dashboard for the Operations Head and a mobile-first delivery logging view for warehouse checkers.",
+      "Added 30+ automated test scripts for payroll, deductions, loans, and login, set up a GitHub Actions CI pipeline, and deployed the system on Vercel.",
     ],
   },
 ];

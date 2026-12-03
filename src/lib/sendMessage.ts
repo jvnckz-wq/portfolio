@@ -3,18 +3,11 @@
 import { headers } from "next/headers";
 import { site } from "@/data/site";
 
-// Contact form (ContactForm.tsx) → email to me through Resend's API (plain fetch, no package).
-// RESEND_API_KEY lives in .env.local (local) and in Vercel's Environment Variables.
-// Without a verified domain, Resend only sends from onboarding@resend.dev to the email of the
-// Resend account itself, so that account must use the address in site.email (or set CONTACT_TO).
-// The visitor's address goes in reply_to, so "Reply" in Gmail answers them directly.
-
 export type SendResult = { ok: true } | { ok: false; error: string };
 
 const LIMITS = { name: 100, email: 200, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Best effort only: each server instance keeps its own counts, and Vercel may run several.
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 3;
 const hits = new Map<string, number[]>();
@@ -34,7 +27,6 @@ const field = (data: FormData, key: string) => {
 };
 
 export async function sendMessage(data: FormData): Promise<SendResult> {
-  // Honeypot: people never see this field, bots fill it in. Pretend it worked.
   if (field(data, "company")) return { ok: true };
 
   const name = field(data, "name").replace(/\s+/g, " ");

@@ -14,8 +14,12 @@ export const projects: Project[] = [
     awards: [
       "Best Technical System",
       "Most Innovative System",
+      "2nd Place Best UI Design",
+      "2nd Place Best User Experience",
     ],
     featured: true,
+    label: "Featured · Capstone",
+    caseStudy: "/projects/prime-depot",
     image: {
       src: "/projects/prime-depot.jpg",
       alt: "Prime Depot sign-in screen: the login form beside a red panel with a construction worker illustration",
@@ -30,6 +34,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://personal-anime-list-kappa.vercel.app",
     repoUrl: "https://github.com/jvnckz-wq/personal-anime-list",
+    label: "Personal project",
     image: {
       src: "/projects/pal.jpg",
       alt: "PAL title screen: a red game-style menu with Continue, New game, Load game and Player data",
@@ -40,11 +45,12 @@ export const projects: Project[] = [
     title: "Personal Portfolio",
     summary: "This website: a one-page portfolio of my projects, skills, and accomplishments.",
     description:
-      "Content lives in typed data files, so updating it doesn't touch the layout. It has light and dark mode and a sticky nav that highlights the section you're on.",
+      "Content lives in typed data files, so updating it doesn't touch the layout. It has light and dark mode, a chatbot that answers from the site's content, and a contact form that sends email through a Server Action.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     repoUrl: "https://github.com/jvnckz-wq/portfolio",
+    label: "Personal project",
     image: {
-      src: "/projects/portfolio.jpg",
+      src: "/projects/portfolio-2026-12.jpg",
       alt: "This portfolio's intro in dark mode: my name, tagline and buttons beside my round profile photo",
     },
   },

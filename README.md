@@ -1,10 +1,10 @@
 # Portfolio
 
-Personal portfolio of John Vincent Amar, an IT student and aspiring frontend developer. It is a one-page site with these sections:
+Personal portfolio of John Vincent Amar, an IT student at STI College Batangas looking for an OJT position. It is a one-page site with these sections:
 
 - **Intro:** name, rotating tagline and profile photo
 - **Projects:** carousel of projects with screenshots, tech used and links
-- **About:** bio, tools I'm learning, experience, accomplishments and certifications
+- **About:** bio, education, experience, technical skills, accomplishments and certifications
 - **Contact:** contact form, email, social links and resume
 
 ## Tech stack

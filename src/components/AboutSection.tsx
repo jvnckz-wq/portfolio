@@ -7,6 +7,7 @@ import TechStack from "@/components/TechStack";
 import TiltCard from "@/components/TiltCard";
 import { accomplishments } from "@/data/accomplishments";
 import { certifications } from "@/data/certifications";
+import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { medalIcon } from "@/data/icons";
 import { site } from "@/data/site";
@@ -16,6 +17,18 @@ import { site } from "@/data/site";
 const rowClass =
   "group -mx-3 flex items-center justify-between gap-4 rounded-lg px-3 py-4 transition-colors duration-200 hover:bg-foreground/5";
 const rowText = "transition-transform duration-200 group-hover:translate-x-1";
+
+/** Timeline dot; the current entry (period ends in "Present") gets a soft pulse. */
+function TimelineDot({ current }: { current: boolean }) {
+  return (
+    <span aria-hidden className="absolute -left-1.25 top-1.5 flex size-2.5">
+      {current && (
+        <span className="absolute inline-flex size-full rounded-full bg-foreground/60 motion-safe:animate-ping" />
+      )}
+      <span className="tl-dot relative inline-flex size-2.5 rounded-full border border-foreground bg-foreground ring-4 ring-background" />
+    </span>
+  );
+}
 
 export default function AboutSection() {
   const awards = accomplishments.filter((a) => a.award);
@@ -33,17 +46,27 @@ export default function AboutSection() {
               <BlurText text="About" trigger="view" replayOnView delay={80} />
             </h2>
           </SectionWatermark>
-          <p data-reveal-item className="mt-6 text-lg text-foreground/70 sm:text-justify">
+          <p data-reveal-item className="mt-6 text-lg text-foreground/70">
             {site.bio}
           </p>
         </div>
 
-        {/* Right: skills, experience timeline, accomplishments. */}
+        {/* Right, in the resume's order: education, experience, technical skills, accomplishments. */}
         <div className="flex min-w-0 flex-col gap-16">
           <div>
-            {/* Extra top margin on the list leaves room for the hover labels. */}
-            <h3 data-reveal-item className="text-2xl font-semibold">Tools I&apos;m Learning</h3>
-            <TechStack />
+            <h3 data-reveal-item className="text-2xl font-semibold">Education</h3>
+            <ScrollTimeline className="mt-8 space-y-10 border-l border-foreground/15">
+              {education.map((e) => (
+                <li key={e.degree} className="relative pl-8">
+                  <TimelineDot current={false} />
+                  <div data-reveal-item>
+                    <p className="text-sm text-foreground/60">{e.period}</p>
+                    <h4 className="mt-1 text-lg font-semibold">{e.degree}</h4>
+                    <p className="text-foreground/70">{e.school}</p>
+                  </div>
+                </li>
+              ))}
+            </ScrollTimeline>
           </div>
 
           <div>
@@ -54,19 +77,13 @@ export default function AboutSection() {
                 const current = /present/i.test(e.period);
                 return (
                   <li key={`${e.company}-${e.role}`} className="relative pl-8">
-                    {/* Timeline dot; the current role gets a soft pulse. */}
-                    <span aria-hidden className="absolute -left-1.25 top-1.5 flex size-2.5">
-                      {current && (
-                        <span className="absolute inline-flex size-full rounded-full bg-foreground/60 motion-safe:animate-ping" />
-                      )}
-                      <span className="tl-dot relative inline-flex size-2.5 rounded-full border border-foreground bg-foreground ring-4 ring-background" />
-                    </span>
+                    <TimelineDot current={current} />
                     <div data-reveal-item>
                       <p className="text-sm text-foreground/60">{e.period}</p>
                       <h4 className="mt-1 text-lg font-semibold">{e.role}</h4>
                       <p className="text-foreground/70">{e.company}</p>
                     </div>
-                    <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground/70 sm:text-justify">
+                    <ul className="mt-4 list-disc space-y-2 pl-5 text-foreground/70">
                       {e.highlights.map((h) => (
                         <li data-reveal-item key={h}>
                           {h}
@@ -79,22 +96,34 @@ export default function AboutSection() {
             </ScrollTimeline>
           </div>
 
+          <div>
+            <h3 data-reveal-item className="text-2xl font-semibold">Technical Skills</h3>
+            <TechStack />
+          </div>
+
           <div id="accomplishments">
             <h3 data-reveal-item className="text-2xl font-semibold">Accomplishments &amp; Certifications</h3>
 
             {awards.length > 0 && (
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {awards.map((a) => (
-                  <li data-reveal-item key={`${a.event}-${a.year}`}>
+                  <li data-reveal-item key={`${[a.event].flat().join()}-${a.year}`}>
                     <TiltCard className="h-full rounded-xl border border-foreground/15 bg-background p-4 hover:border-foreground/40 sm:p-5">
                       {/* Tilts towards the mouse with a light sweep; the medal turns gold (group hover).
-                          Phones: compact row (medal beside the text) so four awards don't take a whole screen. */}
+                          Phones: compact row (medal beside the text) so the cards don't take a whole screen.
+                          Several award names in one card sit on their own lines. */}
                       <div className="flex items-center gap-4 sm:block">
                         <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-foreground/15 text-foreground/80">
                           <BrandIcon icon={medalIcon} size="size-6" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-semibold sm:mt-4 sm:text-lg">{a.event}</p>
+                          <p className="font-semibold sm:mt-4 sm:text-lg">
+                            {[a.event].flat().map((name) => (
+                              <span key={name} className="block">
+                                {name}
+                              </span>
+                            ))}
+                          </p>
                           <p className="mt-1 text-sm text-foreground/60">
                             {a.group} &middot; {a.year}
                           </p>
@@ -115,9 +144,9 @@ export default function AboutSection() {
                   {others
                     .filter((a) => a.group === group)
                     .map((a) => (
-                      <li data-reveal-item key={`${a.event}-${a.year}`}>
+                      <li data-reveal-item key={`${[a.event].flat().join()}-${a.year}`}>
                         <div className={rowClass}>
-                          <p className={`font-semibold ${rowText}`}>{a.event}</p>
+                          <p className={`font-semibold ${rowText}`}>{[a.event].flat().join(", ")}</p>
                           <p className="shrink-0 text-sm tabular-nums text-foreground/70">{a.year}</p>
                         </div>
                       </li>
@@ -163,6 +192,26 @@ export default function AboutSection() {
               ))}
             </ul>
           </div>
+
+          {site.outsideIde && (
+            <div>
+              <h3 data-reveal-item className="text-2xl font-semibold">Outside of IDE</h3>
+              <p data-reveal-item className="mt-4 text-foreground/70">
+                {site.outsideIde.text}
+              </p>
+              {/* Plain chips, same look as Technical Skills but without icons. */}
+              <ul data-reveal-item className="mt-5 flex flex-wrap gap-2">
+                {site.outsideIde.items.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex min-h-10 items-center rounded-lg border border-foreground/15 px-3 py-1.5 text-sm font-medium text-foreground/75"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>
