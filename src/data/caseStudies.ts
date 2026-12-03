@@ -96,7 +96,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     video: {
-      src: "/projects/prime-depot/promo-v2.mp4",
+      src: "/projects/prime-depot/promo-v3.mp4",
       poster: "/projects/prime-depot/promo-poster.jpg",
       caption: "A one-minute promo video of the system.",
     },
